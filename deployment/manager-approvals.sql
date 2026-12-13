@@ -17,6 +17,8 @@ create table if not exists alishan_private.manager_requests (
   decided_by uuid,
   decision_reason text
 );
+-- Upgrade existing installations idempotently; CREATE TABLE IF NOT EXISTS does not add columns.
+alter table alishan_private.manager_requests add column if not exists decision_reason text;
 create unique index if not exists manager_requests_pending_record
   on alishan_private.manager_requests(workspace_id, action, record_id) where status='pending';
 alter table alishan_private.manager_invites enable row level security;
